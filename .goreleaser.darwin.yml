@@ -17,3 +17,20 @@ archives:
 
 checksum:
   name_template: "checksums_darwin.txt"
+
+homebrew_casks:
+  - name: kirkmeme
+    # Only write the cask into dist/; the release workflow pushes it to the tap
+    # after the GitHub release exists (split/merge publishing is Pro-only).
+    skip_upload: true
+    repository:
+      owner: ericfialkowski
+      name: homebrew-tap
+    homepage: https://github.com/ericfialkowski/kirkmeme
+    description: A CLI tool that overlays meme-style text onto the Kirk image.
+    hooks:
+      post:
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/kirkmeme"]
+          end
