@@ -40,6 +40,9 @@ jobs:
           args: release --skip=publish,announce,validate --config .goreleaser.${{ matrix.goos }}.yml
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Several tags can point at one commit (e.g. v1.0.1-rc2 and v1.0.1);
+          # use the tag that triggered this run, not whichever git describe picks.
+          GORELEASER_CURRENT_TAG: ${{ github.ref_name }}
 
       - uses: actions/upload-artifact@v7
         with:
